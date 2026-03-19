@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Men's Wear - Royal Fashion Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(45deg, #d4d437, #9e9e0e);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        header {
+            background-color: #9e9e0e;
+            color: white;
+            padding: 20px;
+            font-size: 24px;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+        }
+
+        .container {
+            margin: 20px;
+        }
+
+        .category-buttons button {
+            padding: 10px 20px;
+            margin: 10px;
+            background-color: #8b8b0a;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .category-buttons button:hover {
+            background-color: #b18a2d;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .product {
+            border: 1px solid #ddd;
+            padding: 15px;
+            text-align: center;
+            background-color: #c9f8f9;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .product:hover {
+            transform: scale(1.05);
+        }
+
+        .product img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Welcome to Women's Wear</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="NewBorn.html">NewBorn</a>
+    <a href="kids.html">Kids</a>
+    <a href="adult.html">Adults</a>
+    <a href="teen.html">Teen</a>
+    <a href="men.html">Men</a>
+    <a href="more.html">More...</a>
+</nav>
+
+<div class="container">
+    <h2> Women's Wardrobe</h2>
+    <div class="category-buttons">
+        <button onclick="navigateTo('casual-women.html')">Casual Wear</button>
+        <button onclick="navigateTo('formal-women.html')">Formal Wear</button>
+        <button onclick="navigateTo('traditional-women.html')">Traditional Wear</button>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Featured Women's Collection</h2>
+    <div class="product-grid">
+        <div class="product">
+            <img src="women-3.png" alt="Formal wear">
+            <h3>A glance at out fromal wear collection, hope you will like it</h3>
+            <p>Stylish and comfortable along with the descent coloring and comforting cloth</p>
+            <p class="price">3000INR</p>
+        </div>
+        <div class="product">
+            <img src="women-2.png" alt="Casual wear">
+            <h3>A look at out casual collections for your dates, and unofficial parties</h3>
+            <p>Elegant and classy with perfect comfort </p>
+            <p class="price">2200INR</p>
+        </div>
+        <div class="product">
+            <img src="women-1.png" alt="Traditional wear">
+            <h3>Traditional , classy and comforty</h3>
+            <p>Perfect for everyday OCCASION wear</p>
+            <p class="price">2000INR</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function navigateTo(url) {
+        window.location.href = url;
+    }
+</script>
+
+</body>
+</html>

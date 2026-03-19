@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Fashion Store</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('BACK.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        header {
+            background-color: #d4af37;
+            color: #064854;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        nav {
+            background-color: #333;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        nav a {
+            color: #aae2f9;
+            text-decoration: none;
+            padding: 10px 20px;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            background-color: #555;
+        }
+
+        .container {
+            width: 90%;
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        .category-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .category-buttons button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            background-color: #d4af37;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .category-buttons button:hover {
+            background-color: #b18a2d;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Royal Fashion Store</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="#">Clothing</a>
+    <a href="#">Products</a>
+    <a href="#">Cart</a>
+</nav>
+
+<div class="container">
+    <h2>Select Clothing Category</h2>
+    <div class="category-buttons">
+        <button onclick="location.href='men.html'">Men</button>
+        <button onclick="location.href='women.html'">Women</button>
+        <button onclick="location.href='kids.html'">Kids</button>
+    </div>
+
+    <h2>Select Age Category</h2>
+    <div class="category-buttons">
+        <button onclick="location.href='newborn.html'">Newborn</button>
+        <button onclick="location.href='teen.html'">Teen</button>
+        <button onclick="location.href='adult.html'">Adult</button>
+    </div>
+</div>
+
+<!-- ✅ CHATBOT BUTTON -->
+<button onclick="toggleChat()" 
+style="position:fixed; bottom:20px; right:20px; padding:10px 15px; background:#1ebae9; color:white; border:none; border-radius:20px; cursor:pointer;">
+Chat with AI 💬
+</button>
+
+<!-- ✅ CHATBOX -->
+<div id="chatbox" 
+style="display:none; position:fixed; bottom:80px; right:20px; width:300px; background:white; border-radius:10px; box-shadow:0 0 10px gray; padding:10px;">
+
+    <h3>Fashion AI</h3>
+
+    <div id="chatMessages" 
+    style="height:200px; overflow-y:auto; border:1px solid #ccc; padding:5px; margin-bottom:5px;">
+    </div>
+
+    <input type="text" id="userInput" 
+    placeholder="Ask about fashion..." 
+    style="width:65%; padding:5px;">
+
+    <button onclick="sendMessage()" 
+    style="padding:5px; background:#321ee9; color:white; border:none; cursor:pointer;">
+    Send
+    </button>
+
+</div>
+
+<!-- ✅ CHAT SCRIPT -->
+<script>
+function toggleChat() {
+    let box = document.getElementById("chatbox");
+    box.style.display = (box.style.display === "none") ? "block" : "none";
+}
+
+async function sendMessage() {
+    let input = document.getElementById("userInput");
+    let message = input.value;
+    let chat = document.getElementById("chatMessages");
+
+    if (message.trim() === "") return;
+
+    chat.innerHTML += "<p><b>You:</b> " + message + "</p>";
+
+    try {
+        const response = await fetch("http://localhost:3000/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: message })
+        });
+
+        const data = await response.json();
+
+        if (data.choices && data.choices.length > 0) {
+            const reply = data.choices[0].message.content;
+            chat.innerHTML += "<p><b>AI:</b> " + reply + "</p>";
+        } else {
+            chat.innerHTML += "<p><b>AI:</b> No response from AI.</p>";
+        }
+
+    } catch (error) {
+        chat.innerHTML += "<p><b>AI:</b> Error connecting to server.</p>";
+    }
+
+    chat.scrollTop = chat.scrollHeight;
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
+

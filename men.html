@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Men's Wear - Royal Fashion Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(45deg, #d4d437, #9e9e0e);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        header {
+            background-color: #9e9e0e;
+            color: white;
+            padding: 20px;
+            font-size: 24px;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+        }
+
+        .container {
+            margin: 20px;
+        }
+
+        .category-buttons button {
+            padding: 10px 20px;
+            margin: 10px;
+            background-color: #787809;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .category-buttons button:hover {
+            background-color: #b18a2d;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .product {
+            border: 1px solid #ddd;
+            padding: 15px;
+            text-align: center;
+            background-color: #c9f8f9;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .product:hover {
+            transform: scale(1.05);
+        }
+
+        .product img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .add-to-cart-btn {
+            background-color: #1d7d4d;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #155e3f;
+        }
+
+        .cart {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background-color: #9e9e0e;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+   <h1  style="color:red;">Welcome to Men's Wear</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="women.html">Women</a>
+    <a href="kids.html">Kids</a>
+    <a href="adult.html">Adults</a>
+    <a href="teen.html">Teen</a>
+    <a href="more.html">More...</a>
+    <a href="newborn.html">NewBorn</a>
+</nav>
+
+<div class="container">
+    <h2>Men's Wardrobe</h2>
+    <div class="category-buttons">
+        <button onclick="navigateTo('casual-men.html')">Casual Wear</button>
+        <button onclick="navigateTo('formal-men.html')">Formal Wear</button>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Featured Men's Collection</h2>
+    <div class="product-grid">
+        <div class="product">
+            <img src="men-1.png" alt="Formal wear">
+            <h3>A glance at our formal wear collection, hope you will like it</h3>
+            <p>Stylish and comfortable along with decent coloring and comforting cloth</p>
+            <p class="price">3900 INR</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Formal Wear', 3900)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="men-2.png" alt="Casual wear">
+            <h3>A look at our casual collections for your dates, and unofficial parties</h3>
+            <p>Elegant and classy with perfect comfort</p>
+            <p class="price">2900 INR</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Casual Wear', 2900)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <img src="men-3.png" alt="Formal Jackets">
+            <h3>Formal jackets, classy and comfortable</h3>
+            <p>Perfect for everyday winter wear</p>
+            <p class="price">2000 INR</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Formal Jacket', 2000)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<div class="cart" onclick="viewCart()">
+    Cart: <span id="cart-count">0</span> items
+</div>
+
+<script>
+    // Initialize the cart from localStorage
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    // Function to add items to the cart
+    function addToCart(productName, price) {
+        // Check if product is already in cart
+        let existingProduct = cart.find(item => item.name === productName);
+
+        if (existingProduct) {
+            existingProduct.quantity++;
+        } else {
+            cart.push({ name: productName, price, quantity: 1 });
+        }
+
+        // Save cart to localStorage and update cart count
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartCount();
+    }
+
+    // Update the cart count
+    function updateCartCount() {
+        let cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+        document.getElementById('cart-count').textContent = cartCount;
+    }
+
+    // Function to view the cart
+    function viewCart() {
+        let cartItems = cart.map(item => `${item.name} (x${item.quantity}) - ${item.price * item.quantity} INR`).join('\n');
+        alert("Your Cart:\n\n" + cartItems);
+    }
+
+    // Initialize cart count on page load
+    updateCartCount();
+
+    // Navigation to other pages
+    function navigateTo(url) {
+        window.location.href = url;
+    }
+</script>
+
+</body>
+</html>
